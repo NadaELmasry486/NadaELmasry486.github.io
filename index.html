@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Nada Elmasry — AI Engineer & Data Analyst exploring Artificial Intelligence, Machine Learning, Data Analysis, and Big Data." />
+  <meta name="author" content="Nada Elmasry" />
+  <meta name="theme-color" content="#713B4B" />
+  <title>Nada Elmasry | AI Engineer &amp; Data Analyst</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk (EN) + Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Prevent theme/language flash before initial render -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("nada_portfolio_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("nada_portfolio_lang");
+        if (savedLang === "ar" || savedLang === "en") {
+          document.documentElement.lang = savedLang;
+          document.documentElement.dir = savedLang === "ar" ? "rtl" : "ltr";
+        }
+      } catch (e) {
+        /* Safe fallback when localStorage is unavailable */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Skip Link for Keyboard Accessibility -->
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loading-inner">
+      <div class="loading-orbit" aria-hidden="true">
+        <span class="orbit-ring orbit-ring-1"></span>
+        <span class="orbit-ring orbit-ring-2"></span>
+        <span class="orbit-core"></span>
+      </div>
+      <p class="loading-name" data-i18n="loading.name">Nada Elmasry</p>
+      <p class="loading-subtitle" data-i18n="loading.subtitle">AI Engineer | Data Analyst</p>
+      <div class="loading-bar" aria-hidden="true">
+        <span class="loading-bar-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor (Desktop Pointer Devices Only) -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Animated Tech Background -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-gradient-mesh"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+    <div class="bg-grid-pattern"></div>
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header id="navbar" class="navbar">
+    <div class="container navbar-container">
+      <a href="#home" class="nav-brand" aria-label="Nada Elmasry Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="9" stroke="currentColor" stroke-width="1.8" />
+            <circle cx="11" cy="11" r="2.2" fill="currentColor" />
+            <circle cx="25" cy="11" r="2.2" fill="currentColor" />
+            <circle cx="11" cy="25" r="2.2" fill="currentColor" />
+            <circle cx="25" cy="25" r="2.2" fill="currentColor" />
+            <path d="M11 25V11L25 25V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text" data-i18n="brand.name">Nada Elmasry</span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">About</a></li>
+          <li><a href="#education" class="nav-link" data-section="education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience" data-i18n="nav.experience">Experience</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#certificates" class="nav-link" data-section="certificates" data-i18n="nav.certificates">Certificates</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#reviews" class="nav-link" data-section="reviews" data-i18n="nav.reviews">Reviews</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="control-btn lang-btn"
+          aria-label="Switch language to Arabic"
+          title="Switch Language"
+        >
+          <span class="lang-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </span>
+          <span id="lang-label" class="lang-label">AR</span>
+        </button>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="control-btn theme-btn"
+          aria-label="Switch to Light Mode"
+          title="Toggle Theme"
+        >
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="control-btn mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+    <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="section hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge hero-entrance" style="--delay: 0.05s">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span data-i18n="hero.title">AI Engineer | Data Analyst</span>
+          </div>
+
+          <p class="hero-name hero-entrance" style="--delay: 0.12s" data-i18n="hero.name">
+            Nada Elmasry
+          </p>
+
+          <h1 class="hero-heading hero-entrance" style="--delay: 0.18s" data-i18n="hero.heading">
+            "Exploring the World of AI &amp; Data."
+          </h1>
+
+          <div class="hero-interests hero-entrance" style="--delay: 0.24s" aria-label="Core Areas of Interest">
+            <span class="interest-chip" data-i18n="interests.ai">Artificial Intelligence</span>
+            <span class="interest-chip" data-i18n="interests.ml">Machine Learning</span>
+            <span class="interest-chip" data-i18n="interests.da">Data Analysis</span>
+            <span class="interest-chip" data-i18n="interests.bd">Big Data</span>
+          </div>
+
+          <div class="hero-cta hero-entrance" style="--delay: 0.3s">
+            <a href="#projects" class="btn btn-primary" data-cursor="interactive">
+              <span data-i18n="hero.btnProjects">View My Projects</span>
+              <span class="btn-icon rtl-flip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </a>
+            <a href="#contact" class="btn btn-secondary" data-cursor="interactive">
+              <span data-i18n="hero.btnContact">Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-entrance" style="--delay: 0.22s" data-parallax="0.06">
+          <div class="profile-frame" id="hero-profile-frame">
+            <div class="profile-glow" aria-hidden="true"></div>
+            <div class="profile-tech-ring" aria-hidden="true"></div>
+
+            <!-- Dedicated Profile Image Container (populated cleanly when imagePath is set) -->
+            <div class="profile-media" id="hero-profile-media">
+              <div class="profile-placeholder" id="hero-profile-placeholder">
+                <div class="placeholder-avatar" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Subtle Technical Corner Decor -->
+            <div class="tech-tag tech-tag-top" aria-hidden="true">
+              <span class="tech-dot"></span>
+              <span>AI / ML</span>
+            </div>
+            <div class="tech-tag tech-tag-bottom" aria-hidden="true">
+              <span class="tech-dot"></span>
+              <span>Data &amp; Big Data</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+        <span class="scroll-mouse" aria-hidden="true">
+          <span class="scroll-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="about.eyebrow">01 / Introduction</span>
+          <h2 class="section-title" data-i18n="about.title">About Me</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-card glass-card reveal" data-stagger="1">
+            <p class="about-lead" data-i18n="about.p1">
+              I started at Zagazig University, interested in Artificial Intelligence, Machine Learning, Data Analysis, and Big Data.
+            </p>
+            <p class="about-text" data-i18n="about.p2">
+              I have been developing my technical skills through academic learning, practical projects, and professional training.
+            </p>
+
+            <div class="about-highlights">
+              <h3 class="about-subtitle" data-i18n="about.listIntro">My technical experience includes:</h3>
+              <ul class="about-list">
+                <li>
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span data-i18n="about.item1">Python, C++, and SQL</span>
+                </li>
+                <li>
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span data-i18n="about.item2">Data Analysis using Pandas, NumPy, and Matplotlib</span>
+                </li>
+                <li>
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span data-i18n="about.item3">Machine Learning algorithms and model evaluation</span>
+                </li>
+                <li>
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span data-i18n="about.item4">Data preprocessing and visualization</span>
+                </li>
+                <li>
+                  <span class="list-marker" aria-hidden="true"></span>
+                  <span data-i18n="about.item5">Big Data fundamentals and PySpark</span>
+                </li>
+              </ul>
+            </div>
+
+            <p class="about-text" data-i18n="about.p3">
+              I'm continuously working on improving my problem-solving skills and building practical projects that connect AI and data technologies.
+            </p>
+            <p class="about-text about-closing" data-i18n="about.p4">
+              I'm always open to learning opportunities, technical challenges, and collaboration.
+            </p>
+          </div>
+
+          <aside class="about-focus-panel reveal" data-stagger="2" aria-label="Core Focus Areas">
+            <div class="focus-panel-card glass-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z" />
+                  <path d="M5 10a7 7 0 0 0 14 0" />
+                  <path d="M12 17v5" />
+                  <path d="M8 22h8" />
+                </svg>
+              </div>
+              <h3 class="focus-title" data-i18n="interests.ai">Artificial Intelligence</h3>
+              <p class="focus-desc" data-i18n="about.focusAiDesc">Exploring intelligent systems, modeling workflows, and practical AI solutions.</p>
+            </div>
+
+            <div class="focus-panel-card glass-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+              </div>
+              <h3 class="focus-title" data-i18n="interests.ml">Machine Learning</h3>
+              <p class="focus-desc" data-i18n="about.focusMlDesc">Building, training, and evaluating predictive models with structured pipelines.</p>
+            </div>
+
+            <div class="focus-panel-card glass-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </div>
+              <h3 class="focus-title" data-i18n="interests.da">Data Analysis</h3>
+              <p class="focus-desc" data-i18n="about.focusDaDesc">Cleaning, exploring, and visualizing datasets to extract clear, actionable insights.</p>
+            </div>
+
+            <div class="focus-panel-card glass-card">
+              <div class="focus-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </div>
+              <h3 class="focus-title" data-i18n="interests.bd">Big Data</h3>
+              <p class="focus-desc" data-i18n="about.focusBdDesc">Understanding distributed data processing fundamentals with Hadoop and PySpark.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section id="education" class="section education-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="education.eyebrow">02 / Academic Background</span>
+          <h2 class="section-title" data-i18n="education.title">Education</h2>
+        </div>
+
+        <div class="education-card glass-card reveal" data-cursor="card">
+          <div class="education-emblem" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 18L24 8L44 18L24 28L4 18Z" />
+              <path d="M12 22V34C12 37.3137 17.3726 40 24 40C30.6274 40 36 37.3137 36 34V22" />
+              <line x1="44" y1="18" x2="44" y2="30" />
+            </svg>
+          </div>
+
+          <div class="education-details">
+            <span class="education-label" data-i18n="education.universityLabel">University</span>
+            <h3 class="education-university" data-i18n="education.university">Zagazig University</h3>
+            <div class="education-faculty-row">
+              <span class="education-meta-label" data-i18n="education.facultyLabel">Faculty:</span>
+              <span class="education-faculty" data-i18n="education.faculty">Computers and Informatics</span>
+            </div>
+          </div>
+
+          <div class="education-gpa-box">
+            <span class="gpa-label" data-i18n="education.gpaLabel">GPA</span>
+            <span class="gpa-value">3.6</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="skills.eyebrow">03 / Technical Stack</span>
+          <h2 class="section-title" data-i18n="skills.title">Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Programming -->
+          <article class="skill-category glass-card reveal" data-stagger="1" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catProgramming">Programming</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">&lt;/&gt;</span>
+                <span>Python</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">C++</span>
+                <span>C++</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">SQL</span>
+                <span>SQL</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Data Analysis -->
+          <article class="skill-category glass-card reveal" data-stagger="2" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catDataAnalysis">Data Analysis</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">Pd</span>
+                <span>Pandas</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">Np</span>
+                <span>NumPy</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">Plt</span>
+                <span>Matplotlib</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">Xls</span>
+                <span>Excel</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Data Visualization -->
+          <article class="skill-category glass-card reveal" data-stagger="3" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                  <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catDataViz">Data Visualization</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">BI</span>
+                <span>Power BI</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Machine Learning -->
+          <article class="skill-category glass-card reveal" data-stagger="4" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <circle cx="18" cy="12" r="3" />
+                  <line x1="8.59" y1="7.51" x2="15.42" y2="10.49" />
+                  <line x1="8.59" y1="16.49" x2="15.42" y2="13.51" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catML">Machine Learning</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">SK</span>
+                <span>Scikit-learn</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">XG</span>
+                <span>XGBoost</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Big Data -->
+          <article class="skill-category glass-card reveal" data-stagger="5" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catBigData">Big Data</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">HD</span>
+                <span>Hadoop</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">Py</span>
+                <span>PySpark</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Database -->
+          <article class="skill-category glass-card reveal" data-stagger="6" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catDatabase">Database</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">DB</span>
+                <span>MySQL</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Artificial Intelligence -->
+          <article class="skill-category skill-category-wide glass-card reveal" data-stagger="7" data-cursor="card">
+            <header class="skill-cat-header">
+              <span class="skill-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                </svg>
+              </span>
+              <h3 class="skill-cat-title" data-i18n="skills.catAI">Artificial Intelligence</h3>
+            </header>
+            <ul class="skill-pills">
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">AI</span>
+                <span data-i18n="skills.aiFundamentals">Artificial Intelligence Fundamentals</span>
+              </li>
+              <li class="skill-pill">
+                <span class="skill-pill-icon" aria-hidden="true">ML</span>
+                <span data-i18n="skills.mlConcepts">Machine Learning Concepts</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & TRAINING SECTION ==================== -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="experience.eyebrow">04 / Journey &amp; Training</span>
+          <h2 class="section-title" data-i18n="experience.title">Experience &amp; Training</h2>
+        </div>
+
+        <div class="experience-columns">
+          <!-- Experience Timeline -->
+          <div class="exp-block reveal">
+            <h3 class="subsection-title">
+              <span class="subsection-dot" aria-hidden="true"></span>
+              <span data-i18n="experience.positionsHeading">Experience</span>
+            </h3>
+            <div id="experience-list" class="timeline-list">
+              <!-- Populated dynamically from PORTFOLIO_CONFIG.experience -->
+            </div>
+          </div>
+
+          <!-- Previous Training Programs -->
+          <div class="exp-block reveal">
+            <h3 class="subsection-title">
+              <span class="subsection-dot" aria-hidden="true"></span>
+              <span data-i18n="experience.trainingHeading">Previous Training Programs</span>
+            </h3>
+            <div id="training-list" class="training-list">
+              <!-- Populated dynamically from PORTFOLIO_CONFIG.training -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="projects.eyebrow">05 / Featured Work</span>
+          <h2 class="section-title" data-i18n="projects.title">Projects</h2>
+        </div>
+
+        <div id="projects-grid" class="projects-grid">
+          <!-- Populated dynamically from PORTFOLIO_CONFIG.projects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATES SECTION ==================== -->
+    <section id="certificates" class="section certificates-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="certificates.eyebrow">06 / Credentials</span>
+          <h2 class="section-title" data-i18n="certificates.title">Certificates</h2>
+          <p class="section-subtitle" data-i18n="certificates.subtitle">
+            Courses, training programs, and workshops I have completed. Click any certificate to view it.
+          </p>
+        </div>
+
+        <div id="certificates-grid" class="certificates-grid">
+          <!-- Populated dynamically from PORTFOLIO_CONFIG.certificates -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPTIONAL FUTURE SECTIONS ==================== -->
+    <section id="achievements" class="section optional-section" hidden>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="achievements.title">Achievements</h2>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section optional-section" hidden>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="testimonials.title">Testimonials</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="contact.eyebrow">07 / Get In Touch</span>
+          <h2 class="section-title" data-i18n="contact.title">Contact Me</h2>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Details & Links -->
+          <div class="contact-info-panel reveal">
+            <div class="glass-card contact-info-card">
+              <h3 class="contact-card-heading" data-i18n="contact.connectTitle">Direct Channels</h3>
+              <p class="contact-card-lead" data-i18n="contact.connectSubtitle">
+                Feel free to reach out for collaboration, data &amp; AI projects, or learning opportunities.
+              </p>
+
+              <div class="contact-links-list" id="contact-links-list">
+                <!-- Email -->
+                <a
+                  href="mailto:nadaelmasry.4869@gmail.com"
+                  id="contact-email-link"
+                  class="contact-item"
+                  data-cursor="interactive"
+                >
+                  <span class="contact-item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                      <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                  </span>
+                  <span class="contact-item-body">
+                    <span class="contact-item-label" data-i18n="contact.emailLabel">Email</span>
+                    <span class="contact-item-value" id="contact-email-text">nadaelmasry.4869@gmail.com</span>
+                  </span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a
+                  href="https://wa.me/201282944658"
+                  id="contact-whatsapp-link"
+                  class="contact-item"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="interactive"
+                >
+                  <span class="contact-item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                    </svg>
+                  </span>
+                  <span class="contact-item-body">
+                    <span class="contact-item-label" data-i18n="contact.whatsappLabel">WhatsApp</span>
+                    <span class="contact-item-value" dir="ltr" id="contact-whatsapp-text">01282944658</span>
+                  </span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a
+                  href="https://www.linkedin.com/in/nada-elmasry4869"
+                  id="contact-linkedin-link"
+                  class="contact-item"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-cursor="interactive"
+                >
+                  <span class="contact-item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                      <rect x="2" y="9" width="4" height="12" />
+                      <circle cx="4" cy="4" r="2" />
+                    </svg>
+                  </span>
+                  <span class="contact-item-body">
+                    <span class="contact-item-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                    <span class="contact-item-value" dir="ltr">linkedin.com/in/nada-elmasry4869</span>
+                  </span>
+                </a>
+
+                <!-- GitHub (Editable Placeholder) -->
+                <a
+                  href="#"
+                  id="contact-github-link"
+                  class="contact-item"
+                  data-cursor="interactive"
+                >
+                  <span class="contact-item-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                    </svg>
+                  </span>
+                  <span class="contact-item-body">
+                    <span class="contact-item-label" data-i18n="contact.githubLabel">GitHub</span>
+                    <span class="contact-item-value" id="contact-github-text" dir="ltr"></span>
+                  </span>
+                </a>
+              </div>
+
+              <!-- Download CV Action -->
+              <div class="cv-action-box">
+                <a
+                  href="#"
+                  id="download-cv-btn"
+                  class="btn btn-secondary btn-full"
+                  data-cursor="interactive"
+                >
+                  <span class="btn-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  </span>
+                  <span data-i18n="contact.downloadCv">Download CV</span>
+                </a>
+                <p id="cv-status-note" class="helper-note" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-panel reveal">
+            <form id="contact-form" class="glass-card contact-form" novalidate>
+              <h3 class="contact-card-heading" data-i18n="contact.formTitle">Send a Message</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contact-name" class="form-label" data-i18n="contact.nameLabel">Full Name</label>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="fullName"
+                    class="form-input"
+                    required
+                    autocomplete="name"
+                    data-i18n-placeholder="contact.namePlaceholder"
+                    placeholder="Enter your full name"
+                  />
+                  <span class="field-error" id="error-contact-name" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contact-email" class="form-label" data-i18n="contact.emailInputLabel">Email Address</label>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    class="form-input"
+                    required
+                    autocomplete="email"
+                    data-i18n-placeholder="contact.emailPlaceholder"
+                    placeholder="name@example.com"
+                  />
+                  <span class="field-error" id="error-contact-email" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label" data-i18n="contact.subjectLabel">Subject</label>
+                <input
+                  type="text"
+                  id="contact-subject"
+                  name="subject"
+                  class="form-input"
+                  required
+                  data-i18n-placeholder="contact.subjectPlaceholder"
+                  placeholder="What is this regarding?"
+                />
+                <span class="field-error" id="error-contact-subject" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label" data-i18n="contact.messageLabel">Message</label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="5"
+                  class="form-input form-textarea"
+                  required
+                  data-i18n-placeholder="contact.messagePlaceholder"
+                  placeholder="Write your message here..."
+                ></textarea>
+                <span class="field-error" id="error-contact-message" role="alert"></span>
+              </div>
+
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary btn-full" data-cursor="interactive">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label" data-i18n="contact.sendBtn">Send Message</span>
+              </button>
+
+              <div id="contact-form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEWS & FEEDBACK SECTION ==================== -->
+    <section id="reviews" class="section reviews-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow" data-i18n="reviews.eyebrow">08 / Visitor Experience</span>
+          <h2 class="section-title" data-i18n="reviews.title">Your Feedback Matters</h2>
+          <p class="section-subtitle" data-i18n="reviews.description">
+            Share your thoughts and rate your experience exploring my portfolio.
+          </p>
+        </div>
+
+        <!-- Approved visitor reviews (from js/config.js and/or an approved Google Sheet) -->
+        <div id="testimonials-block" class="testimonials-block" hidden>
+          <h3 class="testimonials-heading" data-i18n="reviews.whatPeopleSay">What people say</h3>
+          <div id="testimonials-grid" class="testimonials-grid"></div>
+        </div>
+
+        <div class="reviews-card glass-card reveal">
+          <form id="feedback-form" class="feedback-form" novalidate>
+            <!-- Star Rating Visual -->
+            <div class="rating-block">
+              <span class="form-label" id="rating-group-label" data-i18n="reviews.ratingLabel">Rate your experience (1 to 5 stars)</span>
+              <div class="star-rating" role="radiogroup" aria-labelledby="rating-group-label">
+                <button type="button" class="star-btn" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </button>
+                <button type="button" class="star-btn" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </button>
+                <button type="button" class="star-btn" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </button>
+                <button type="button" class="star-btn" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </button>
+                <button type="button" class="star-btn" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">
+                  <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                </button>
+              </div>
+              <p id="rating-selected-text" class="rating-selected-text" data-i18n="reviews.noRatingSelected">Select a star rating</p>
+              <span class="field-error" id="error-feedback-rating" role="alert"></span>
+            </div>
+
+            <!-- Visitor Name (optional) -->
+            <div class="form-group">
+              <label for="feedback-name" class="form-label" data-i18n="reviews.nameLabel">Your name (optional)</label>
+              <input
+                type="text"
+                id="feedback-name"
+                name="feedbackName"
+                class="form-input"
+                maxlength="60"
+                autocomplete="name"
+                dir="auto"
+                data-i18n-placeholder="reviews.namePlaceholder"
+                placeholder="e.g. Ahmed, recruiter at ..."
+              />
+            </div>
+
+            <!-- Feedback Message -->
+            <div class="form-group">
+              <label for="feedback-message" class="form-label" data-i18n="reviews.messageLabel">Feedback Message</label>
+              <textarea
+                id="feedback-message"
+                name="feedbackMessage"
+                rows="4"
+                maxlength="500"
+                dir="auto"
+                class="form-input form-textarea"
+                data-i18n-placeholder="reviews.messagePlaceholder"
+                placeholder="Share what you liked or what could be improved..."
+              ></textarea>
+              <span class="char-counter" id="feedback-char-counter" dir="ltr" aria-live="off">0 / 500</span>
+              <span class="field-error" id="error-feedback-message" role="alert"></span>
+            </div>
+
+            <!-- Spam trap: hidden from people, bots tend to fill it in -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="feedback-website">Website</label>
+              <input type="text" id="feedback-website" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="feedback-actions">
+              <button type="submit" id="feedback-submit-btn" class="btn btn-primary" data-cursor="interactive">
+                <span data-i18n="reviews.submitBtn">Submit Feedback</span>
+              </button>
+
+            </div>
+
+            <div id="feedback-form-status" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="footer-name" data-i18n="brand.name">Nada Elmasry</span>
+        <span class="footer-role" data-i18n="hero.title">AI Engineer | Data Analyst</span>
+      </div>
+
+      <p class="footer-copy" data-i18n="footer.copyright">
+        &copy; 2026 Nada Elmasry. All rights reserved.
+      </p>
+
+      <a href="#home" class="back-to-top" aria-label="Back to top" data-cursor="interactive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (for safe empty-link notices) -->
+  <div id="portfolio-toast" class="portfolio-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+  <!-- EmailJS Browser SDK (used only when credentials are configured in js/config.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+
+  <!-- Portfolio Modules -->
+  <script src="js/config.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
